@@ -1,27 +1,41 @@
 # JEI Integration
 
-Optional. Loads only if JEI **19.0.0+** is present; the mod runs fine without it.
+Optional. It loads only when JEI **19.0.0** or newer is installed; the mod works the
+same without it.
 
-## Catalyst
+## Catalysts
 
-The **Crusher Jar** is registered as a catalyst for Occultism's **Crushing**
-category. Look up the jar in JEI and hit the recipe key (`R` by default) — or
-click the jar shown next to a crushing recipe — to see every crushing recipe it
+The blocks are listed in Occultism's own JEI categories, next to Occultism's spirits:
+
+| Category | Listed blocks |
+|----------|---------------|
+| Crushing (`occultism:crushing`) | Spirit Jar, Holographic Base |
+| Crystallizing (`occultism:crystallize`) | Spirit Jar, Holographic Base |
+| Spirit Trade (`occultism:spirit_trade`) | Holographic Base (traders don't fit in jars) |
+| Spirit Fire (`occultism:spirit_fire`) | Spirit Fire Chamber |
+
+Look up a block in JEI and press the uses key (`U` by default) to see everything it
 can run.
 
-## Recipe transfer
+The jar and the base are **not** listed in the furnace, blast furnace, smoker or
+campfire categories, even though a smelter spirit inside them uses those recipes.
+They only cook with a smelter (or a demonic partner) inside, so listing them there
+would make them look like furnaces.
 
-With the jar's screen open, hover a crushing recipe in JEI and click the **`+`**
-button. JEI moves the matching ingredient from your inventory into the jar's
-input slot.
+## The `+` button
 
-The transfer targets the input slot only (slot index 0); the two output slots are
-never filled by transfer.
+With a jar's or base's screen open, click **`+`** on a recipe in JEI and the
+ingredient moves from your inventory into the input slot. It works for:
 
-## Notes
+- Crushing, Crystallizing, Spirit Trade
+- Smelting, Blasting, Smoking, Campfire cooking
 
-- The plugin matches Occultism's crushing category by its id (`occultism:crushing`),
-  so it stays wired up across Occultism updates without a hard code dependency on
-  Occultism's JEI classes.
-- No custom JEI category is added — crushing recipes are Occultism's, shown in
-  Occultism's own layout.
+The input slot still only accepts what the spirit inside can process, so `+` on a
+recipe the spirit can't do won't move anything.
+
+The Spirit Fire Chamber has no screen, so there's no `+` for it.
+
+## Rituals
+
+The three rituals are Occultism ritual recipes, shown in Occultism's *Ritual*
+category with their pentacle. See [[Rituals]].

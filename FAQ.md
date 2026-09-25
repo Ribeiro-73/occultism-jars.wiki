@@ -1,62 +1,113 @@
 # FAQ & Troubleshooting
 
+## Spirit Jar
+
 ### Right-clicking the spirit doesn't catch it
 
-- The jar must be **empty** (no *"Contains: …"* on the tooltip).
-- The spirit must **currently have the Crusher job**. A spirit set to another job,
-  or one that hasn't been assigned a job yet, is ignored.
-- It must be a Foliot / Djinni / Afrit / Marid. Other Occultism spirits can't be
-  jarred.
+- The jar must be **empty** (no *"Contains: …"* in its tooltip).
+- The spirit must be a Foliot, Djinni, Afrit or Marid with the **crusher, smelter or
+  crystallizer** job. Other jobs are ignored.
+- *"This spirit is too powerful for a jar"*: it's tier 3 or 4 (Afrit, Marid). Use a
+  [[Holographic Base]].
+- *"This spirit only works on a Holographic Base"*: it's a trader.
 
-### The input slot won't accept my item
+### The screen won't open / releases the spirit instead
 
-The trapped spirit has no `occultism:crushing` recipe for that item at its tier.
-Check in JEI: look up the item, open the Crushing category. If there's no
-crushing recipe, the jar can't take it. Raw ores and most metal chunks work;
-processed items, tools and plain blocks don't.
-
-### It stopped crushing
-
-- **Output full.** If neither output slot can hold the next result, the jar
-  pauses until something pulls the output.
-- **Input ran out.** Obvious, but worth checking the feeder.
-- **Recipe gone.** If a datapack/modpack removed the crushing recipe for that
-  item, the jar stops on it.
-
-### It's too slow / too fast
-
-Speed is Occultism's per-tier `timeMultiplier` times the mod's `jarTimeMultiplier`.
-See [[Speed and Output]] for how to change either.
-
-### Can I move a working jar?
-
-Yes — break it. The spirit stays inside the dropped item (tooltip still shows it).
-The input/output contents drop as loose items next to it. Place the jar back and
-carry on. See [[Crusher Jar]].
+Plain right-click opens it. **Sneak** + right-click with empty hands releases the
+spirit. If you want to open it while sneaking, you can't; stand up.
 
 ### I broke the jar and the spirit is gone!
 
-It's not gone — it's **in the jar item** you picked up. Place the jar and it's
-back, or release it with the [[Demon Extractor Blade]].
+It's in the **jar item** you picked up (check the tooltip). Place it and it's back.
+
+### I released the spirit and my outputs are still in the jar
+
+That's intended: the spirit takes the **input** with it, the finished **outputs**
+stay in the jar for you (or a hopper) to collect.
+
+## Holographic Base
+
+### The base won't take my gem
+
+*"This gem doesn't hold a working spirit"* means the gem is empty, or the mob in it
+has no job the base can run (see [[Spirit Jobs]]). Spirits that only walk around
+(lumberjack, transporter…) can't be used.
+
+### Right-clicking with a gem opens the screen instead
+
+There's already a gem in the holder. Sneak + right-click with empty hands to take
+it out first.
+
+### I can't place the base
+
+It's two blocks tall. The block above must be free (air, grass, water…) and inside
+the world height.
+
+### My items stayed in the base when I took the gem out
+
+Only the **outputs** stay. The input goes into the spirit's hand inside the gem
+(demonic partners: back to your inventory). Put the gem back, or release it in the
+world, and the spirit carries on with it.
+
+### The hologram is missing
+
+- `renderTrappedSpirit` might be `false` (see [[Configuration]]).
+- It's only drawn within 32 blocks.
+- A few modded mobs can't be drawn outside a real world; they still work, just
+  without a hologram.
+
+### The demonic wife isn't using my potions
+
+- The owner must be **online**.
+- The owner already has all of the potion's effects with more than 30 seconds left
+  (`potionRefreshSeconds`). That's on purpose, so potions aren't wasted.
+- Potions with only harmful or instant effects are refused. See [[Demonic Partners]].
+
+### The Sapling Trader won't take my saplings
+
+It only takes the **Unstable Otherworld Sapling**, not normal saplings. Same as the
+spirit in Occultism.
+
+## Spirit Fire Chamber
+
+### Hoppers won't put anything in
+
+- It must be **lit** (Demon's Dream Fruit, then flint and steel).
+- The item must have a spirit fire recipe (check JEI).
+- The 4 result stacks might be full; pull them out.
+
+### Dropping items on it does nothing
+
+That's intended; it only works with hoppers and pipes.
+
+### Can I put the fire out?
+
+No. Once lit it stays lit, even when broken and placed again.
+
+## General
+
+### It stopped working
+
+- The input is empty, or the item has no recipe for this spirit.
+- Both outputs are full with something the next result can't stack onto.
+- No spirit (empty jar, base without gem).
+
+### It's too slow / too fast
+
+See [[Speed and Output]]. Jars and bases use Occultism's `occultism-server.toml`
+values plus the mod's `jarTimeMultiplier`.
 
 ### Does it need to be on the server?
 
-Yes. It's a `side = BOTH` mod — install it (and Occultism) on both the client and
-the server. The crushing logic runs server-side.
+Yes, on both the client and the server, together with Occultism.
 
-### The screen opens on a normal right-click / doesn't open
+### I updated from 0.1 and my Crusher Jars vanished
 
-It opens on **sneak + right-click with an empty hand**. A plain right-click is
-deliberately a no-op so you don't pop the screen while building next to it.
-Holding the Demon Extractor Blade makes right-click release the spirit instead.
+The block was renamed in 0.2; old jars can't be carried over. See
+[[Upgrading from 0.1]].
 
-### Multiplayer: someone else's jar shows the wrong spirit / no portrait
+### Crash or error on startup
 
-Make sure client and server run the **same version** of the mod, and that
-`renderTrappedSpirit` is `true` on the client. The portrait is client-side.
-
-### Nothing loads / crash on startup
-
-Check the Occultism version — the jar needs **Occultism 1.224.0 or newer** on
-NeoForge 1.21.1. The version range is enforced in the mod metadata, so a mismatch
-shows up as a loading-screen error rather than a crash.
+Check the versions: NeoForge **21.1.249+**, Occultism **1.224.0+**, Minecraft
+**1.21.1**. A wrong version shows up as a loading-screen error listing what's
+missing.

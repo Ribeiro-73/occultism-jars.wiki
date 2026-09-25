@@ -12,13 +12,9 @@ cd occultism-jars
 
 The jar lands in `build/libs/occultismjars-<version>.jar`.
 
-Occultism and JEI are `compileOnly` and pulled from mavens automatically:
-
-- Occultism → Modrinth maven (`maven.modrinth:occultism:<version>`)
-- JEI → BlameJared maven (`mezz.jei:jei-1.21.1-neoforge:<version>`)
-
-so no manual jar dropping is needed to compile. Versions are pinned in
-`gradle.properties` (`occultism_version`, `jei_version`).
+Occultism and JEI are `compileOnly`, pulled from Modrinth's and BlameJared's mavens;
+versions are pinned in `gradle.properties` (`occultism_version`, `jei_version`,
+`neo_version`).
 
 ### Running in dev
 
@@ -26,55 +22,77 @@ so no manual jar dropping is needed to compile. Versions are pinned in
 ./gradlew runClient
 ```
 
-Occultism and its dependencies (Modonomicon, SmartBrainLib, …) need to be in
-`run/client/mods/` for the addon to actually load at runtime.
+Occultism and its dependencies (Modonomicon, Curios, GeckoLib, SmartBrainLib) must
+be in `run/client/mods/` for the addon to load at runtime.
 
-## The stored spirit
+## Ids
 
-The trapped spirit is a single data component:
+| Thing | Id |
+|-------|----|
+| Blocks / items | `occultismjars:spirit_jar`, `occultismjars:holographic_base`, `occultismjars:spirit_fire_chamber` |
+| Block entities | same ids as the blocks |
+| Menu | `occultismjars:spirit_worker` (shared by the jar and the base) |
+| Data component | `occultismjars:contained_spirit` |
+| Ritual recipes | `occultismjars:ritual/craft_spirit_jar`, `…/craft_holographic_base`, `…/craft_spirit_fire_chamber` |
 
-- **`occultismjars:contained_crusher`** — a `CompoundTag`, persistent + network
-  synchronised.
+## Stored data
 
-Shape:
+### Spirit Jar
+
+The trapped spirit is the data component **`occultismjars:contained_spirit`**
+(a `CompoundTag`, persistent and synced), on the jar item and on the block entity:
 
 ```
 {
-  tier: int,            // 1..4, from the spirit species
-  entity: string,       // "occultism:foliot" etc.
-  data: { ... },        // full entity save tag
-  heldItem: { ... }     // optional, only right after capture; the in-progress item
+  tier:   int,      // from the job id, e.g. crush_tier2 -> 2
+  job:    string,   // "crusher" | "smelter" | "crystallizer"
+  entity: string,   // "occultism:foliot" etc.
+  data:   { ... },  // the spirit's full entity save, including "id"
+  heldItem: { ... } // only between capture and placing: the item it was working on
 }
 ```
 
-On the block entity: `collectImplicitComponents` writes it out when the jar is
-broken/pick-blocked; `applyImplicitComponents` reads it back on place and moves
-`heldItem` into the input slot. The block loot table copies the component with
-`minecraft:copy_components` (`source: "block_entity"`).
+The loot table copies it with `minecraft:copy_components` (`source: block_entity`).
 
-## Block entity
+### Holographic Base
 
-`CrusherJarBlockEntity` — 3-slot `ItemStackHandler` (0 = input, 1–2 = output),
-plus an `AutomationView` `IItemHandler` that filters inserts to valid crushing
-inputs and blocks extraction from the input slot. Server-ticks only.
+The block entity keeps the **whole gem** as an `ItemStack` under `gem`. The spirit
+is read from the gem's `minecraft:entity_data`. Its job comes from
+`spiritJob.factoryId` (demonic partners are recognised by entity id instead).
 
-Speed/output come from `Occultism.SERVER_CONFIG.spiritJobs.crusher{Foliot,Djinni,
-Afrit,Marid}` — the same `TierSpiritSettings` a real `CrusherJob` uses — times
-`Config.JAR_TIME_MULTIPLIER`. Recipe lookup is
-`OccultismRecipes.CRUSHING_TYPE` with a `TieredSingleRecipeInput`.
+Occultism spirits keep their main hand in **slot 0 of their own `inventory`**, not in
+vanilla `HandItems`; that's where the base puts and reads the work item.
 
-## Menu
+### Spirit Fire Chamber
 
-`CrusherJarMenu` follows the furnace pattern: a 2-wide `ContainerData`
-(`progress`, `maxProgress`) synced with `addDataSlots`. The client constructor
-resolves the block entity from a `BlockPos` written into the opening packet.
+Block state: `stage` (`empty` / `datura` / `lit`) and `color` (Occultism's spirit fire
+colour property). The loot table uses `minecraft:copy_state` for both. The block
+entity stores the 4 result stacks under `outputs`.
+
+## Code map
+
+| Class | What it does |
+|-------|--------------|
+| `SpiritWorkerBlockEntity` | Shared by jar and base: inventory, automation view, the job logic (`findWork`), recipe cache, menu, display entity |
+| `SpiritJarBlockEntity`, `HolographicBaseBlockEntity` | Where the spirit comes from (jar component / gem) |
+| `SpiritJob` | The supported jobs, their tiers and how they're recognised |
+| `HologramMesh` | Records the posed model once, redraws it as the purple hologram |
+| `SpiritFireChamberBlockEntity` | Instant spirit fire conversion, 4-stack buffer |
+| `SpiritWorkerMenu` / `SpiritWorkerScreen` | The shared screen |
+| `JeiCompat` | Catalysts and transfer handlers |
+
+Job numbers are read from `Occultism.SERVER_CONFIG.spiritJobs` every tick, so the
+blocks always match the spirits in the world.
 
 ## Overriding
 
-- **Recipes** — `data/occultismjars/recipe/*.json`, plain shaped crafting.
-- **Models / textures** — `assets/occultismjars/…`. The block model is
-  `block/crusher_jar`; the blade is a 3D item model.
-- **Lang** — `assets/occultismjars/lang/{en_us,pt_br}.json`.
+- **Rituals:** `data/occultismjars/recipe/ritual/*.json` (Occultism `occultism:ritual`
+  recipes). Override with a datapack or KubeJS.
+- **Models / textures:** `assets/occultismjars/…`. The base model is a single
+  16×32×16 model on the lower block (`block/holographic_base`), front facing north;
+  the upper half uses an empty model. The chamber is a multipart blockstate (frame,
+  fruit, and one fire model per colour group).
+- **Languages:** `assets/occultismjars/lang/{en_us,pt_br}.json`.
 
 ## Issues / PRs
 

@@ -2,14 +2,19 @@
 
 - [[Home]]
 - [[Getting Started]]
+- [[Upgrading from 0.1]]
 
-**Gameplay**
-- [[Catching a Crusher]]
-- [[Crusher Jar]]
+**Blocks**
+- [[Spirit Jar]]
+- [[Holographic Base]]
+- [[Spirit Fire Chamber]]
+
+**Mechanics**
+- [[Spirit Jobs]]
+- [[Demonic Partners]]
 - [[Automation]]
 - [[Speed and Output]]
-- [[Demon Extractor Blade]]
-- [[Recipes]]
+- [[Rituals]]
 
 **Reference**
 - [[Configuration]]

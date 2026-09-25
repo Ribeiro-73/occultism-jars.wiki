@@ -1,63 +1,94 @@
 # Getting Started
 
-## 1. Craft a Crusher Jar
+This page walks through each block once. You need to know the basics of Occultism
+rituals (chalk, bowls, books of binding); the Occultism book (Dictionary of Spirits)
+explains them.
+
+## Your first Spirit Jar
+
+### 1. Make the jar
+
+Do the **Spirit Jar** ritual on **Aviar's Circle** (the pentacle used to summon a
+Foliot) with a **Book of Binding: Foliot (Bound)**:
+
+- 2× Glass
+- Spirit Attuned Gem
+- Otherplanks
+
+Details: [[Rituals]].
+
+### 2. Summon a spirit with a job
+
+Summon a **Foliot Crusher** (or a Foliot/Djinni Smelter or Crystallizer) with its
+normal Occultism ritual. Only spirits that have one of those jobs can be caught, and
+a jar only takes tiers 1 and 2: Foliot and Djinni. See [Spirit Jar](Spirit-Jar#which-spirits-fit).
+
+### 3. Catch it
+
+Hold the **empty jar** and **right-click the spirit**. It disappears into the jar.
+The jar's tooltip now says *"Contains: Foliot Crusher"*.
+
+### 4. Place it and feed it
 
 ```
-G M G       G = Glass
-G S G       M = Otherplanks Slab (occultism:otherplanks_slab)
-G G G       S = Spirit Attuned Gem (occultism:spirit_attuned_gem)
+   [chest with ore]
+          |
+       [hopper]  ← pointing down into the jar
+          |
+     [Spirit Jar]
+          |
+       [hopper]  ← under the jar
+          |
+       [chest]   ← crushed dust ends up here
 ```
 
-Yields one empty **Crusher Jar**. Full grid on [[Recipes]].
+Only items the spirit can process go in, so the input can't get clogged with junk.
+Right-click the jar to watch it work: input, two outputs, a progress bar and a
+portrait of the spirit.
 
-## 2. Get a Crusher spirit
+### 5. Getting the spirit back
 
-Do the normal Occultism route:
+**Sneak + right-click the jar with both hands empty.** The spirit jumps out on top,
+holding whatever was in the input, and keeps working in the world.
 
-1. Craft the Ritual Dagger and the pentacle for **"Summon Foliot Crusher"** (or
-   the Djinni / Afrit / Marid version for a higher tier).
-2. Perform the ritual. A Foliot spirit appears with the **Crusher** job assigned —
-   it starts picking up nearby items and crushing them.
+## Your first Holographic Base
 
-The jar only catches a spirit that **currently has the Crusher job**. See
-[[Catching a Crusher]] for the exact rule and which species maps to which tier.
+### 1. Make the base
 
-## 3. Catch it
+Do the **Holographic Base** ritual on **Fatma's Incentivized Attraction** (the Marid
+pentacle) with a **Book of Binding: Marid (Bound)**. Ingredients on [[Rituals]].
 
-Hold the **empty Crusher Jar** and **right-click the spirit**. It vanishes with a
-bottle-fill sound and the jar in your hand now reads *"Contains: Foliot"* (or
-whichever spirit).
+### 2. Put a spirit in a gem
 
-- One spirit per jar. A filled jar can't catch another.
-- If the spirit was mid-crush on an item, that item goes into the jar with it and
-  comes back on release.
+Summon any working spirit (say, a **Marid Crusher**) and right-click it with an
+**empty Soul Gem** (or Trinity Gem). That's normal Occultism.
 
-## 4. Place and feed it
+### 3. Place the base and insert the gem
 
-Put the jar down. It's a 10×10 column, full height, and makes glass sounds.
+The base is **two blocks tall**, so leave room above. Right-click it with the filled
+gem. The gem sits in the holder and the spirit appears as a **purple hologram**
+inside the base.
 
-- **Input** is the top. A hopper pointing down into the jar, or any item pipe
-  (Pipez, etc.) inserting into it, drops ore into the input slot.
-- **Output** is pulled from any other side/bottom. A hopper under the jar, or a
-  pipe extracting from it, takes only the finished crushed result — never the
-  un-crushed input.
+### 4. Automate it
 
-The input slot rejects anything that doesn't have an `occultism:crushing` recipe
-for that jar's tier, so you can't clog it with the wrong item.
+Hoppers and pipes work on **either half** of the base, exactly like the jar.
 
-## 5. Watch it work
+### 5. Taking the gem out
 
-Sneak + right-click the jar (empty-handed) to open its screen: input slot, two
-output slots, a portrait of the trapped spirit, and a progress bar.
+**Sneak + right-click with both hands empty.** The gem comes back to your hand, with
+whatever was in the input stored in the spirit's hand inside the gem.
 
-Crushing speed and yield are **exactly** a floor crusher of the same tier. A
-Foliot jar is slow; a Marid jar is fast and multiplies output. To change that,
-see [[Speed and Output]].
+More: [[Holographic Base]], and [[Demonic Partners]] for the wife and husband.
 
-## 6. Getting the spirit back
+## Your first Spirit Fire Chamber
 
-Craft a [[Demon Extractor Blade]] and right-click the jar with it. The Crusher
-pops back out as a live entity, holding whatever it was crushing, and carries on.
+1. Do the **Spirit Fire Chamber** ritual on **Aviar's Circle** with a **Book of
+   Binding: Foliot (Bound)**: Flint and Steel, Demon's Dream Fruit, Spirit Attuned
+   Gem, Glass.
+2. Place it and **right-click it with a Demon's Dream Fruit**.
+3. **Right-click it with a flint and steel.** Spirit fire lights up inside.
+4. Optional: right-click with a chalk to change the fire's colour.
+5. Hopper of diamonds on top, hopper under it into a chest: the diamonds come out
+   as Spirit Attuned Gems straight away.
 
-Breaking the jar also works — it drops as an item with the spirit still inside.
-Place it back down and nothing is lost.
+More: [[Spirit Fire Chamber]].

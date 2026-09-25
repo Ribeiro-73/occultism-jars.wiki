@@ -1,58 +1,66 @@
 # Automation
 
-The jar exposes one item handler to the outside world:
+All three blocks work with **hoppers** and with any mod that moves items through
+NeoForge's item handler: **Pipez**, **Logistics Networks** and so on. No filters are
+needed on your side; each block refuses what it can't use.
 
-- **Insert** goes to the input slot only, and only for items the spirit can crush.
-- **Extract** comes from the output slots only. The input can never be pulled
-  back out by a machine — only by hand in the screen, or by breaking the jar.
+## Spirit Jar and Holographic Base
 
-That means you can shove a whole item pipe network at the jar without a filter and
-it will simply refuse anything that isn't valid ore for that tier.
+They expose three slots to machines:
 
-## Hoppers
+| Slot | Machines can insert | Machines can extract |
+|------|---------------------|----------------------|
+| Input | ✔ only items the spirit can process right now | ✘ |
+| Output 1 | ✘ | ✔ |
+| Output 2 | ✘ | ✔ |
 
-```
-        [chest / dropper of ore]
-                  |
-                  v  (hopper pointing down)
-             [Crusher Jar]
-                  |
-                  v  (hopper pointing down, or into a chest)
-        [collected crushed output]
-```
+- Every side works the same: insert from the top, a side or the bottom, extract
+  from any side. The usual layout is a hopper on top and one underneath.
+- The **Holographic Base** accepts pipes and hoppers on **both halves**, top and
+  bottom.
+- The input can only be taken out **by hand** (in the screen), by releasing the
+  spirit or taking the gem out, or by breaking the block.
+- A block with **no spirit** (empty jar, base without a gem) accepts nothing.
 
-- Hopper **on top, pointing into the jar** → fills the input.
-- Hopper **under the jar** → pulls finished output.
-- Hoppers on the side pointing into the jar also fill the input.
+### What counts as "can process"
 
-## Pipez / other item pipes
+- Crusher: has an `occultism:crushing` recipe for the spirit's tier.
+- Crystallizer: has an `occultism:crystallize` recipe for the spirit's tier.
+- Smelter: has a furnace, blast furnace, smoker or campfire recipe.
+- Traders: has an `occultism:spirit_trade` recipe for that trader.
+- Demonic partners: a potion or suspicious stew with at least one good, non-instant
+  effect, cursed honey, or food with a smoker recipe.
 
-Same split applies. Set an **extract** pipe on the jar and it only ever takes
-output. Set an **insert** pipe and it only ever fills the input with valid items.
-No pipe-side filter needed, though you can still add one.
+### Mixed inputs
 
-## The input filter
+The input is one slot, so the spirit works on one kind of item at a time. When the
+stack runs out, the next valid item can go in. If you feed several kinds of ore
+through the same pipe, they're simply processed one stack after the other.
 
-"Valid" means: the trapped spirit's tier has an `occultism:crushing` recipe whose
-ingredient matches the item. A tier-1 (Foliot) jar and a tier-4 (Marid) jar can
-accept slightly different item sets if Occultism gates any recipe behind a
-minimum tier. In practice most ores are tier 1.
+### When outputs fill up
 
-Non-ore junk, tools, blocks with no crushing recipe → rejected at the input.
+If neither output slot can take the next result, the spirit stops and its progress
+bar goes back to zero. It starts again as soon as something pulls the outputs.
+Nothing is dropped on the floor.
 
-## Throughput
+## Spirit Fire Chamber
 
-One jar = one crusher of that tier. To go faster you either:
+| Slot | Machines can insert | Machines can extract |
+|------|---------------------|----------------------|
+| Input | ✔ items with an `occultism:spirit_fire` recipe, only while lit | ✘ (always shows empty) |
+| Results 1–4 | ✘ | ✔ |
 
-- use a **higher-tier** spirit (Djinni/Afrit/Marid crush faster and multiply
-  output), or
-- run **more jars** in parallel, or
-- lower `timeMultiplier` in `occultism-server.toml` (affects real crushers too),
-  or lower `jarTimeMultiplier` in the mod config (jars only).
+- Items are converted **the moment they go in**; there's no waiting.
+- When the 4 result stacks are full, the chamber takes only what fits and refuses
+  the rest, so the hopper or pipe keeps it.
+- Any side works for both inserting and extracting.
 
-Details and the exact formula: **[[Speed and Output]]**.
+## Throughput tips
 
-## Relocating
+- A higher tier on a Holographic Base is faster and, for crushers and
+  crystallizers, gives more output.
+- Several jars or bases side by side, fed from the same pipe, work in parallel.
+- Occultism's `operationCount` makes a spirit take several items per cycle.
+- The mod's `jarTimeMultiplier` speeds up all jars and bases at once.
 
-Break the jar (spirit stays in the item), move it, place it back. See
-[[Crusher Jar]] → *Breaking and moving*.
+Formulas and numbers: [[Speed and Output]].

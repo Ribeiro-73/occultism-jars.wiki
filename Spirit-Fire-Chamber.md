@@ -1,8 +1,9 @@
 # Spirit Fire Chamber
 
-A glass case that keeps Occultism's **spirit fire** burning inside it. Items fed in
-by hoppers or pipes are converted by their spirit fire recipe **instantly**, and the
-results wait in the chamber until something pulls them out.
+An open frame of otherstone, otherrock and gold that keeps Occultism's **spirit fire**
+burning inside it. Items fed in by hoppers or pipes are converted by their spirit
+fire recipe **instantly**, and the results wait in the chamber until something pulls
+them out.
 
 There's no screen and no timer: it works like dropping items into spirit fire, but
 automated and without items flying around.
@@ -58,9 +59,12 @@ animates exactly like the real spirit fire.
 Recipes are whatever the spirit fire does in your pack; JEI shows them in the
 *Spirit Fire* category, where the chamber is listed as a catalyst.
 
-## Light
+## Light, size and sound
 
 A lit chamber gives off light level **12**.
+
+It's 14×14 pixels wide and a full block tall, with stone sounds. Any pickaxe breaks
+it quickly, but no tool is needed for it to drop.
 
 ## Breaking it
 

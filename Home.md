@@ -14,7 +14,7 @@ feed them, the results wait inside, nothing flies around, and the spirits follow
 |-------|--------------|
 | **[[Spirit Jar]]** | Traps a live crusher, smelter or crystallizer spirit (tiers 1–2: Foliot, Djinni) and runs its job |
 | **[[Holographic Base]]** | Runs a spirit from a Soul Gem or Trinity Gem, **any tier**, shown as a purple hologram; also traders and demonic wives/husbands |
-| **[[Spirit Fire Chamber]]** | Spirit fire in a glass case: hoppers and pipes feed it and items are converted instantly |
+| **[[Spirit Fire Chamber]]** | Spirit fire in an otherstone and gold frame: hoppers and pipes feed it and items are converted instantly |
 
 ## Quick start
 

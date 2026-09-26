@@ -84,7 +84,7 @@ More: [[Holographic Base]], and [[Demonic Partners]] for the wife and husband.
 
 1. Do the **Spirit Fire Chamber** ritual on **Aviar's Circle** with a **Book of
    Binding: Foliot (Bound)**: Flint and Steel, Demon's Dream Fruit, Spirit Attuned
-   Gem, Glass.
+   Gem, Otherstone.
 2. Place it and **right-click it with a Demon's Dream Fruit**.
 3. **Right-click it with a flint and steel.** Spirit fire lights up inside.
 4. Optional: right-click with a chalk to change the fire's colour.

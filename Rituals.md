@@ -39,7 +39,7 @@ Nothing needs to be sacrificed and no spirit is summoned.
 |--|--|
 | Pentacle | **Aviar's Circle** (`occultism:summon_foliot`), the Foliot summoning circle |
 | Activation item | **Book of Binding: Foliot (Bound)** |
-| Ingredients | Flint and Steel · Demon's Dream Fruit · Spirit Attuned Gem · Glass (plain, uncoloured) |
+| Ingredients | Flint and Steel · Demon's Dream Fruit · Spirit Attuned Gem · Otherstone |
 | Result | 1 Spirit Fire Chamber |
 
 ## Changing the recipes

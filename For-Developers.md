@@ -8,11 +8,12 @@ The two Minecraft versions live on separate branches:
 |-----------|--------|-----|
 | 1.21.1 | `master` | 21 |
 | 26.1.2 | `port-26.1.2` | 25 (Gradle downloads it by itself if it's missing) |
+| 26.1.2 for NeoForge 26.1.2.106 / Occultism 1.249.0 | `port-26.1.2-neo106` | 25 |
 
 ```bash
 git clone https://github.com/Ribeiro-73/occultism-jars
 cd occultism-jars
-git checkout port-26.1.2   # only for Minecraft 26.1.2
+git checkout port-26.1.2   # only for Minecraft 26.1.2 (or port-26.1.2-neo106)
 ./gradlew build
 ```
 
@@ -32,7 +33,8 @@ Occultism and its dependencies must be in `run/client/mods/` for the addon to lo
 at runtime:
 
 - **1.21.1:** Occultism, Modonomicon, Curios, GeckoLib, SmartBrainLib
-- **26.1.2:** Occultism, Modonomicon, Curios, GeckoLib
+- **26.1.2:** Occultism, Modonomicon, Curios, GeckoLib (on the `neo106` branch:
+  Modonomicon 2.6.0 or older)
 
 `./gradlew runGameTestServer` (with the same mods in `run/gameTestServer/mods/`)
 starts a headless server, loads every recipe, loot table and tag, and stops. It's a

@@ -17,6 +17,28 @@ Install it on **both** the client and the server, together with Occultism.
 
 Works with **Pipez** and **Logistics Network** on both versions (see [[Automation]]).
 
+## Older 26.1.2 setups (NeoForge 106)
+
+The regular 26.1.2 file needs NeoForge **26.1.2.109** and Occultism **1.254.0**. For a
+modpack that is still on older versions there is a second 26.1.2 download, marked
+**NeoForge 106** on the [releases page](https://github.com/Ribeiro-73/occultism-jars/releases):
+
+| | Regular 26.1.2 file | NeoForge 106 file |
+|--|---------------------|-------------------|
+| NeoForge | 26.1.2.109 or newer | **26.1.2.106** or newer |
+| Occultism (required) | 1.254.0 or newer | **1.249.0** or newer |
+| JEI (optional) | 29.0.0 or newer | 29.0.0 or newer |
+
+Both files have exactly the same content; only the minimum versions differ. Use the
+regular file whenever your NeoForge and Occultism are new enough.
+
+On NeoForge 26.1.2.106 some other mods also need an older version, or the game won't
+start:
+
+- **Modonomicon 2.6.0** or older (2.7.0 and newer need NeoForge 26.1.2.109). Occultism
+  needs Modonomicon, so this one matters for everybody.
+- **Logistics Network 1.7.1** (1.12.0 needs NeoForge 26.1.2.107).
+
 ## What's different on 26.1.2
 
 Gameplay is the same. The differences are only these:

@@ -57,6 +57,10 @@ The full walkthrough is on **[[Getting Started]]**.
 Install on **both** client and server. Download the file for your Minecraft
 version; details on [[Minecraft Versions]].
 
+Still on an older 26.1.2 setup (NeoForge 26.1.2.106–108 or Occultism 1.249.0–1.253)?
+There's a separate **NeoForge 106** download; see
+[Minecraft Versions](Minecraft-Versions#older-2612-setups-neoforge-106).
+
 ## Links
 
 - [Source on GitHub](https://github.com/Ribeiro-73/occultism-jars)

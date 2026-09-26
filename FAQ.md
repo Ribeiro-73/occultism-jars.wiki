@@ -116,6 +116,10 @@ other versions match:
 | NeoForge | 21.1.249+ | 26.1.2.109+ |
 | Occultism | 1.224.0+ | 1.254.0+ |
 
+On an older 26.1.2 setup (NeoForge 26.1.2.106–108 or Occultism 1.249.0–1.253), use the
+**NeoForge 106** download instead, together with Modonomicon 2.6.0 or older; see
+[Minecraft Versions](Minecraft-Versions#older-2612-setups-neoforge-106).
+
 A wrong version shows up as a loading-screen error listing what's missing. More on
 [[Minecraft Versions]].
 

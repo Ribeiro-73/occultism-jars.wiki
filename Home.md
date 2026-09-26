@@ -1,5 +1,7 @@
 # Occultism Jars
 
+![Occultism Jars](https://raw.githubusercontent.com/Ribeiro-73/occultism-jars/master/.github/banner.jpg)
+
 A [NeoForge](https://neoforged.net/) addon for [Occultism](https://www.curseforge.com/minecraft/mc-mods/occultism),
 for **Minecraft 1.21.1** and **Minecraft 26.1.2**. This wiki covers **version 0.2** on both.
 

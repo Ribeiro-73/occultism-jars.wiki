@@ -1,7 +1,7 @@
 # JEI Integration
 
-Optional. It loads only when JEI **19.0.0** or newer is installed; the mod works the
-same without it.
+Optional. It loads only when JEI is installed (**19.0.0** or newer on Minecraft
+1.21.1, **29.0.0** or newer on 26.1.2); the mod works the same without it.
 
 ## Catalysts
 

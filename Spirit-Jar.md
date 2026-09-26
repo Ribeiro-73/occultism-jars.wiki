@@ -46,7 +46,7 @@ A filled jar can't catch a second spirit.
   in place and looking at you. It's the spirit's real model, scaled down.
 - The drawing is visible up to 24 blocks away and can be turned off with
   `renderTrappedSpirit` (see [[Configuration]]).
-- It's a 10×10 pixel column, full block height, with glass sounds. Any pickaxe
+- It's 8×8 pixels wide and 15 pixels tall, with glass sounds. Any pickaxe
   breaks it quickly, but no tool is needed for it to drop.
 
 ## Controls
@@ -67,6 +67,9 @@ A filled jar can't catch a second spirit.
 - **Two output slots** (below): results only, nothing can be put in them.
 - **Progress bar**: the purple bar between input and outputs.
 - **Portrait**: the trapped spirit, in its normal colours, frozen.
+- On **Minecraft 26.1.2** the screen has the frame of the vanilla horse inventory
+  (portrait in the black box on the left, slots on the right); the slots and
+  controls are the same. See [[Minecraft Versions]].
 - **Shift-click** an item in your inventory to send it to the input slot.
 - The JEI `+` button fills the input slot from a recipe (see [[JEI Integration]]).
 

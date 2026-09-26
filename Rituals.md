@@ -2,7 +2,7 @@
 
 All three blocks are made with Occultism **crafting rituals**, the same way Occultism
 makes its own ritual items: draw the pentacle with chalk, place the Golden
-Sacrificial Bowl in the middle and the ingredients in Sacrificial Bowls around it,
+Ritual Bowl in the middle and the ingredients in Sacrificial Bowls around it,
 then right-click the golden bowl with the activation book.
 
 When the ritual finishes, the block is created at the golden bowl, like any other
@@ -50,4 +50,6 @@ They are normal Occultism ritual recipes in the mod's data:
 - `data/occultismjars/recipe/ritual/craft_holographic_base.json`
 - `data/occultismjars/recipe/ritual/craft_spirit_fire_chamber.json`
 
-A datapack (or KubeJS) can override them like any recipe. See [[For Developers]].
+A datapack (or KubeJS) can override them like any recipe. The file format is a
+little different between Minecraft 1.21.1 and 26.1.2; see
+[For Developers](For-Developers#differences-between-the-versions).

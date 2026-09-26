@@ -1,7 +1,8 @@
 # Automation
 
 All three blocks work with **hoppers** and with any mod that moves items through
-NeoForge's item handler: **Pipez**, **Logistics Networks** and so on. No filters are
+NeoForge's item capability: **Pipez**, **Logistics Network** and so on, on both
+Minecraft 1.21.1 and 26.1.2. No filters are
 needed on your side; each block refuses what it can't use.
 
 ## Spirit Jar and Holographic Base

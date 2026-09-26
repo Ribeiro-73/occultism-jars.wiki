@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Getting Started]]
+- [[Minecraft Versions]]
 - [[Upgrading from 0.1]]
 
 **Blocks**

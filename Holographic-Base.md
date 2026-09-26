@@ -74,7 +74,7 @@ thing that moves is **the item the spirit is working on**:
 ## The screen
 
 Same layout as the jar (see [Spirit Jar](Spirit-Jar#the-screen)): input, two outputs,
-progress bar, portrait. The title is just the spirit, e.g. *"Marid Crusher"* or
+progress bar, portrait (with the horse-inventory frame on Minecraft 26.1.2). The title is just the spirit, e.g. *"Marid Crusher"* or
 *"Demonic Wife"*, or *"Holographic Base"* when there's no gem.
 
 The input slot only takes items the spirit can process. With no gem, it takes

@@ -3,6 +3,10 @@
 Version **0.2** reworked the mod. Read this before updating an existing world or
 server.
 
+Version 0.1 only existed for Minecraft **1.21.1**, so this page is about updating a
+1.21.1 world from 0.1 to 0.2. Moving to Minecraft 26.1.2 is covered on
+[[Minecraft Versions]].
+
 ## ⚠️ Start a new world, or empty your jars first
 
 The old **Crusher Jar** was renamed to **Spirit Jar**, with a new block id
@@ -39,4 +43,5 @@ catch them again with the new Spirit Jar.
   honey hearts, on bases.
 - **[[Spirit Fire Chamber]]:** spirit fire in a block, fed by hoppers and pipes.
 - New config option `potionRefreshSeconds`.
-- Needs **NeoForge 21.1.249** or newer.
+- Needs **NeoForge 21.1.249** or newer (on Minecraft 1.21.1).
+- Also available for **Minecraft 26.1.2** (see [[Minecraft Versions]]).

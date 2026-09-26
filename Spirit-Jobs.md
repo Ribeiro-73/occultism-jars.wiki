@@ -53,13 +53,15 @@ its own trades:
 | Otherstone Trader | any stone (`c:stones`) | Otherstone |
 | Otherrock Trader | any stone | Otherrock |
 | Otherworld Sapling Trader | **Unstable** Otherworld Sapling only | Otherworld Sapling |
-| Gambler | any gem (`c:gems`) | a **random** gem |
+| Gambler | any gem (`c:gems`) | a **random** gem or nugget |
 
 - The Sapling Trader does **not** take normal saplings (oak, birch…), only the
   unstable Otherworld one that drops from wild Otherworld trees. That's how the
   spirit works in Occultism too.
 - **Gambler:** the result is rolled when each trade finishes, with the same weights
-  as the spirit in the world. If the rolled gem doesn't fit in the outputs, the
+  as the spirit in the world. With Occultism's default recipes that's iron, gold or
+  silver nuggets most of the time, sometimes a gem (amethyst, lapis, quartz,
+  prismarine, spirit attuned) and rarely a diamond, emerald or iesnium nugget. If the rolled gem doesn't fit in the outputs, the
   base waits with the bar full until there's room, then rolls again.
 - Speed and batch size: `trader_sapling`, `trader_otherstone`, `trader_otherrock`,
   `trader_gem` in Occultism's config.

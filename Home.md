@@ -1,7 +1,7 @@
 # Occultism Jars
 
-A [NeoForge 1.21.1](https://neoforged.net/) addon for [Occultism](https://www.curseforge.com/minecraft/mc-mods/occultism).
-This wiki covers **version 0.2**.
+A [NeoForge](https://neoforged.net/) addon for [Occultism](https://www.curseforge.com/minecraft/mc-mods/occultism),
+for **Minecraft 1.21.1** and **Minecraft 26.1.2**. This wiki covers **version 0.2** on both.
 
 Occultism's working spirits wander around, pick up items and drop their results on
 the floor. This addon puts them to work **inside a block** instead: hoppers and pipes
@@ -41,16 +41,21 @@ The full walkthrough is on **[[Getting Started]]**.
 | [[Rituals]] | How each block is made |
 | [[Configuration]] | `occultismjars-common.toml` |
 | [[JEI Integration]] | Catalysts and the `+` button |
+| [[Minecraft Versions]] | Requirements for 1.21.1 and 26.1.2, what differs, moving a world |
 | [[Upgrading from 0.1]] | **Read this before updating an old world** |
 | [[FAQ]] | Common questions and problems |
 | [[For Developers]] | Building, stored data, overriding |
 
 ## Requirements
 
-- Minecraft **1.21.1**, NeoForge **21.1.249** or newer
-- **Occultism 1.224.0** or newer (required)
-- **JEI 19.0.0** or newer (optional)
-- Install on **both** client and server.
+| | Minecraft 1.21.1 | Minecraft 26.1.2 |
+|--|------------------|------------------|
+| NeoForge | 21.1.249 or newer | 26.1.2.109 or newer |
+| Occultism (required) | 1.224.0 or newer | 1.254.0 or newer |
+| JEI (optional) | 19.0.0 or newer | 29.0.0 or newer |
+
+Install on **both** client and server. Download the file for your Minecraft
+version; details on [[Minecraft Versions]].
 
 ## Links
 

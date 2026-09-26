@@ -42,8 +42,8 @@ animates exactly like the real spirit fire.
 
 ## Crafting with it
 
-- Only **hoppers and pipes** can put items in (Pipez, Logistics Networks, any mod
-  that uses the item handler). Items **dropped on it do nothing**, and there's no
+- Only **hoppers and pipes** can put items in (Pipez, Logistics Network, any mod
+  that uses NeoForge's item capability). Items **dropped on it do nothing**, and there's no
   screen to put them in by hand.
 - It only accepts items that have an **`occultism:spirit_fire` recipe**, and only
   while it's **lit**. Anything else is refused and stays in the hopper or pipe.

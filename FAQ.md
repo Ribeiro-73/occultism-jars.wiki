@@ -108,6 +108,24 @@ The block was renamed in 0.2; old jars can't be carried over. See
 
 ### Crash or error on startup
 
-Check the versions: NeoForge **21.1.249+**, Occultism **1.224.0+**, Minecraft
-**1.21.1**. A wrong version shows up as a loading-screen error listing what's
-missing.
+Check that you downloaded the file for **your Minecraft version** and that the
+other versions match:
+
+| | Minecraft 1.21.1 | Minecraft 26.1.2 |
+|--|------------------|------------------|
+| NeoForge | 21.1.249+ | 26.1.2.109+ |
+| Occultism | 1.224.0+ | 1.254.0+ |
+
+A wrong version shows up as a loading-screen error listing what's missing. More on
+[[Minecraft Versions]].
+
+### The screen looks different on 26.1.2
+
+On Minecraft 26.1.2 the jar's and base's screen uses the frame of the vanilla horse
+inventory, because the Occultism texture it used on 1.21.1 no longer exists. It
+works the same way. See [[Minecraft Versions]].
+
+### Can I move my world from 1.21.1 to 26.1.2?
+
+It isn't tested. Release the spirits, take the gems out and empty the blocks first,
+or start a new world. See [Minecraft Versions](Minecraft-Versions#moving-a-world-from-1211-to-2612).
